@@ -1,0 +1,9 @@
+[workspace]
+members = [
+    "rust/watchface-core",
+    "rust/watchface-wasm",
+]
+
+[workspace.package]
+name = "watchface-workspace"
+version = "0.1.0"

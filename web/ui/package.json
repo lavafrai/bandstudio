@@ -1,0 +1,29 @@
+{
+  "name": "watchface-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist",
+    "wasm:build": "cd ../../rust/watchface-wasm && wasm-pack build --target web --out-dir ../../web/ui/src/wasm_pkg --dev",
+    "wasm:build:release": "cd ../../rust/watchface-wasm && wasm-pack build --target web --out-dir ../../web/ui/src/wasm_pkg --release",
+    "dev:full": "npm run wasm:build && vite",
+    "build:full": "npm run wasm:build:release && npm run build"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "rimraf": "^5.0.7",
+    "typescript": "^5.5.4",
+    "vite": "^8.0.0"
+  }
+}

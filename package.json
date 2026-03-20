@@ -1,0 +1,16 @@
+{
+  "name": "watchface-project",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "web/ui"
+  ],
+  "scripts": {
+    "wasm:build": "cd rust/watchface-wasm && wasm-pack build --target web --out-dir ../../web/ui/src/wasm_pkg --dev",
+    "wasm:build:release": "cd rust/watchface-wasm && wasm-pack build --target web --out-dir ../../web/ui/src/wasm_pkg --release",
+    "dev": "npm run wasm:build && npm run dev -w web/ui",
+    "build": "npm run wasm:build:release && npm run build -w web/ui",
+    "preview": "npm run preview -w web/ui",
+    "test": "cd rust && cargo test --workspace"
+  }
+}
